@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(222, 84%, 5%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(220, 13%, 18%);
+  --muted-foreground: hsl(220, 9%, 46%);
+  --popover: hsl(224, 71%, 8%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --card: hsl(224, 71%, 8%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(215, 27%, 32%);
+  --input: hsl(215, 27%, 32%);
+  --primary: hsl(263, 70%, 66%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(215, 27%, 17%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(215, 27%, 17%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 63%, 31%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(263, 70%, 66%);
+  --radius: 0.75rem;
+  
+  /* Custom crypto colors */
+  --crypto-purple: hsl(263, 70%, 66%);
+  --crypto-cyan: hsl(188, 94%, 43%);
+  --crypto-dark: hsl(222, 84%, 5%);
+  --crypto-darker: hsl(222, 84%, 3%);
+  --crypto-card: hsl(215, 28%, 17%);
+  --crypto-border: hsl(215, 27%, 32%);
+}
+
+.dark {
+  --background: hsl(222, 84%, 5%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(220, 13%, 18%);
+  --muted-foreground: hsl(220, 9%, 46%);
+  --popover: hsl(224, 71%, 8%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --card: hsl(224, 71%, 8%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(215, 27%, 32%);
+  --input: hsl(215, 27%, 32%);
+  --primary: hsl(263, 70%, 66%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(215, 27%, 17%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(215, 27%, 17%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 63%, 31%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(263, 70%, 66%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background-color: hsl(222, 84%, 3%);
+  }
+}
+
+@layer components {
+  .crypto-glow {
+    animation: crypto-glow 2s ease-in-out infinite alternate;
+  }
+  
+  .pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes crypto-glow {
+  0% {
+    box-shadow: 0 0 5px hsl(263, 70%, 66%), 0 0 10px hsl(263, 70%, 66%), 0 0 15px hsl(263, 70%, 66%);
+  }
+  100% {
+    box-shadow: 0 0 10px hsl(263, 70%, 66%), 0 0 20px hsl(263, 70%, 66%), 0 0 30px hsl(263, 70%, 66%);
+  }
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(215, 27%, 17%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(263, 70%, 66%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(263, 70%, 56%);
+}
